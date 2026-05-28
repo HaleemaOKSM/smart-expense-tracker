@@ -6,6 +6,7 @@ import '../providers/expense_provider.dart';
 import '../utils/theme.dart';
 import '../utils/formatters.dart';
 
+// Screen for adding a new expense or editing an existing one
 class AddExpenseScreen extends StatefulWidget {
   final Expense? expense;
 
@@ -15,6 +16,7 @@ class AddExpenseScreen extends StatefulWidget {
   State<AddExpenseScreen> createState() => _AddExpenseScreenState();
 }
 
+// State for the AddExpenseScreen
 class _AddExpenseScreenState extends State<AddExpenseScreen> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
@@ -25,8 +27,10 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   DateTime _selectedDate = DateTime.now();
   bool _isLoading = false;
 
+  // Check if the screen is in edit or add mode
   bool get _isEditing => widget.expense != null;
 
+  // fill the form fields with existing expense data if editing, or keep them empty for adding a new expense
   @override
   void initState() {
     super.initState();
@@ -39,6 +43,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     }
   }
 
+  // Dispose controllers when the screen is closed
   @override
   void dispose() {
     _titleController.dispose();
@@ -47,6 +52,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     super.dispose();
   }
 
+  // validate the form and and save the expense
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -83,6 +89,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     }
   }
 
+  // Show a date picker dialog to select the expense date
   Future<void> _pickDate() async {
     final picked = await showDatePicker(
       context: context,
@@ -104,6 +111,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     if (picked != null) setState(() => _selectedDate = picked);
   }
 
+  // Build the screen 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -249,6 +257,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     );
   }
 
+  // Build the amount input section 
   Widget _buildAmountField() {
     return Container(
       padding: const EdgeInsets.all(24),
@@ -314,6 +323,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     );
   }
 
+  // build the expense category selector 
   Widget _buildCategorySelector() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

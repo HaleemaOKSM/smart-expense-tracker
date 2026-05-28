@@ -21,6 +21,7 @@ class ExpenseCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       child: Slidable(
+        // Swipe action to quickly remove an expense
         endActionPane: ActionPane(
           motion: const DrawerMotion(),
           extentRatio: 0.25,
@@ -37,6 +38,7 @@ class ExpenseCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(14),
+          // Main expense card container
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
@@ -46,7 +48,7 @@ class ExpenseCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                // Category icon
+                // Small colored icon showing the expense category
                 Container(
                   width: 46,
                   height: 46,
@@ -62,11 +64,12 @@ class ExpenseCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
 
-                // Title & date
+                // Expense title + extra details underneath
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Expense title with ellipsis if too long
                       Text(
                         expense.title,
                         style: const TextStyle(
@@ -79,6 +82,7 @@ class ExpenseCard extends StatelessWidget {
                       const SizedBox(height: 3),
                       Row(
                         children: [
+                          // Category label with background color matching the category color
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 7, vertical: 2),
@@ -96,6 +100,8 @@ class ExpenseCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 6),
+
+                          // Relative date of the expense
                           Text(
                             Formatters.relativeDate(expense.date),
                             style: const TextStyle(
@@ -109,10 +115,11 @@ class ExpenseCard extends StatelessWidget {
                   ),
                 ),
 
-                // Amount
+                // Amount section displayed on the right
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
+                    // Expense amount formatted as currency, shown in red to indicate it's an expense
                     Text(
                       '- ${Formatters.currency(expense.amount)}',
                       style: const TextStyle(

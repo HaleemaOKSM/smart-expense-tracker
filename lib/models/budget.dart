@@ -1,5 +1,6 @@
 import 'expense.dart';
 
+// Budget model to track spending limits for each category
 class Budget {
   final ExpenseCategory category;
   final double limit;
@@ -15,13 +16,16 @@ class Budget {
   double get percentage => spent / limit;
   bool get isOverBudget => spent > limit;
 
+  //converts budget into database format
   Map<String, dynamic> toMap() {
     return {
       'category': category.name,
       'limit': limit,
+      'spent': spent,
     };
   }
 
+  //converts database format into budget object
   factory Budget.fromMap(Map<String, dynamic> map) {
     return Budget(
       category: ExpenseCategory.values.firstWhere(

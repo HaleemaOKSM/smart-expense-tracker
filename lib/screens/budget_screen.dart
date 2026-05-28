@@ -16,6 +16,7 @@ class BudgetScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Budgets')),
       body: Consumer<ExpenseProvider>(
         builder: (context, provider, _) {
+          // Retrieves configured budgets and categories that still don't have a budget assigned
           final budgets = provider.budgetStatus;
           final unsetCategories = ExpenseCategory.values
               .where((c) => !provider.budgets.containsKey(c))
@@ -24,8 +25,8 @@ class BudgetScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              // Summary header
               if (budgets.isNotEmpty) ...[
+                // Shows a global summary of all budgets (total budget, spent amount, and warnings)
                 _buildSummaryHeader(budgets),
                 const SizedBox(height: 20),
                 const Text(
@@ -37,6 +38,7 @@ class BudgetScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
+                // Displays all existing budgets with their progress, remaining amount, and edit option
                 ...budgets.map((b) => _buildBudgetCard(context, b, provider)),
                 const SizedBox(height: 20),
               ],
@@ -51,6 +53,7 @@ class BudgetScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
+                // Displays categories that don't yet have a budget, allowing the user to add one
                 ...unsetCategories.map(
                   (cat) => _buildAddBudgetTile(context, cat, provider),
                 ),
@@ -70,7 +73,9 @@ class BudgetScreen extends StatelessWidget {
     );
   }
 
+  // Summary section showing total budget, total spent, and overall usage progress
   Widget _buildSummaryHeader(List<Budget> budgets) {
+    // Calculates overall budget statistics for the summary card
     final totalBudget = budgets.fold(0.0, (s, b) => s + b.limit);
     final totalSpent = budgets.fold(0.0, (s, b) => s + b.spent);
     final overCount = budgets.where((b) => b.isOverBudget).length;
@@ -78,6 +83,7 @@ class BudgetScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
+        // Progress bar color changes depending on budget status (safe, warning, exceeded)
         gradient: LinearGradient(
           colors: overCount > 0
               ? [const Color(0xFF8B0000), const Color(0xFFB22222)]
@@ -135,6 +141,7 @@ class BudgetScreen extends StatelessWidget {
               minHeight: 8,
             ),
           ),
+          // Displays a warning message if one or more categories exceed their budget
           if (overCount > 0) ...[
             const SizedBox(height: 10),
             Row(
@@ -155,6 +162,8 @@ class BudgetScreen extends StatelessWidget {
     );
   }
 
+
+  // budget card contains spending progress for one category, with color coding based on how close it is to the limit, and an edit button to adjust the budget
   Widget _buildBudgetCard(
       BuildContext context, Budget budget, ExpenseProvider provider) {
     final pct = budget.percentage.clamp(0.0, 1.0);
@@ -258,6 +267,7 @@ class BudgetScreen extends StatelessWidget {
     );
   }
 
+  // Displays a tile for categories that don't have a budget yet, allowing the user to tap and set a new budget for that category
   Widget _buildAddBudgetTile(
       BuildContext context, ExpenseCategory cat, ExpenseProvider provider) {
     return InkWell(
@@ -295,6 +305,7 @@ class BudgetScreen extends StatelessWidget {
     );
   }
 
+  // Shows a dialog to set or edit the monthly budget for a specific category, with input validation and styling based on the category color
   void _showBudgetDialog(
       BuildContext context, ExpenseCategory category, ExpenseProvider provider,
       {double? currentLimit}) {

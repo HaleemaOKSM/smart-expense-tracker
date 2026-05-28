@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import '../models/expense.dart';
 
+// Database service to handle all database operations using sqlite
 class DatabaseService {
   static final DatabaseService _instance = DatabaseService._internal();
   factory DatabaseService() => _instance;
@@ -9,12 +10,14 @@ class DatabaseService {
 
   Database? _database;
 
+  // getter for the database instance, initializes if not already done
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDatabase();
     return _database!;
   }
 
+  // init & conf local database, creates tables for expenses and budgets
   Future<Database> _initDatabase() async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, 'expenses.db');
@@ -43,7 +46,7 @@ class DatabaseService {
     );
   }
 
-  // Expenses CRUD
+  // Expenses operations CRUD
   Future<void> insertExpense(Expense expense) async {
     final db = await database;
     await db.insert(
@@ -88,7 +91,7 @@ class DatabaseService {
     await db.delete('expenses', where: 'id = ?', whereArgs: [id]);
   }
 
-  // Budgets
+  // Budgets operations
   Future<void> setBudget(ExpenseCategory category, double limit) async {
     final db = await database;
     await db.insert(

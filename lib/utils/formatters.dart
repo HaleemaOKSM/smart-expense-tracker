@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 
+// Utility class for formatting currency, dates, and other display values in a consistent way across the app
 class Formatters {
   static final _currencyFormatter = NumberFormat('#,##0.00', 'fr_FR');
   static final _dateFormatter = DateFormat('dd MMM yyyy', 'fr_FR');

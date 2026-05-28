@@ -10,6 +10,8 @@ import 'screens/export_screen.dart';
 import 'utils/theme.dart';
 
 void main() async {
+
+  //app init & conf
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('fr_FR', null);
 
@@ -27,6 +29,7 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
 
+  //app run
   runApp(
     ChangeNotifierProvider(
       create: (_) => ExpenseProvider(),
@@ -35,6 +38,7 @@ void main() async {
   );
 }
 
+// Main App Widget
 class SmartExpenseApp extends StatelessWidget {
   const SmartExpenseApp({super.key});
 
@@ -49,6 +53,7 @@ class SmartExpenseApp extends StatelessWidget {
   }
 }
 
+// handles navigation between main screens 
 class MainNavigationShell extends StatefulWidget {
   const MainNavigationShell({super.key});
 
@@ -59,6 +64,7 @@ class MainNavigationShell extends StatefulWidget {
 class _MainNavigationShellState extends State<MainNavigationShell> {
   int _currentIndex = 0;
 
+  // list of main screens in the app
   final _screens = const [
     HomeScreen(),
     StatisticsScreen(),
@@ -69,6 +75,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // uses IndexedStack to save state of each screen when navigating
       body: IndexedStack(
         index: _currentIndex,
         children: _screens,
@@ -101,6 +108,7 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
     );
   }
 
+  // navigation button 
   Widget _buildNavItem(
       int index, IconData activeIcon, IconData inactiveIcon, String label) {
     final isSelected = _currentIndex == index;

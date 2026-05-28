@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// expense categories
 enum ExpenseCategory {
   food,
   transport,
@@ -11,6 +12,7 @@ enum ExpenseCategory {
   travel,
   other,
 }
+
 
 extension ExpenseCategoryExtension on ExpenseCategory {
   String get label {
@@ -85,6 +87,7 @@ extension ExpenseCategoryExtension on ExpenseCategory {
   String get name => toString().split('.').last;
 }
 
+// expense model to represent each expense entry in the app
 class Expense {
   final String id;
   final String title;
@@ -102,6 +105,7 @@ class Expense {
     this.note,
   });
 
+  //converts expense into database format
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -113,6 +117,7 @@ class Expense {
     };
   }
 
+  //converts database format into expense object
   factory Expense.fromMap(Map<String, dynamic> map) {
     return Expense(
       id: map['id'],
@@ -127,6 +132,7 @@ class Expense {
     );
   }
 
+  // creates a copy of the expense with updated fields
   Expense copyWith({
     String? id,
     String? title,

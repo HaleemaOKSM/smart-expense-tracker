@@ -15,6 +15,7 @@ class ExportScreen extends StatefulWidget {
 }
 
 class _ExportScreenState extends State<ExportScreen> {
+  // Stores export settings chosen by the user
   bool _isExporting = false;
   int _selectedYear = DateTime.now().year;
   int _selectedMonth = DateTime.now().month;
@@ -25,6 +26,7 @@ class _ExportScreenState extends State<ExportScreen> {
     'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
   ];
 
+  // Generates the PDF report of the selected period
   Future<void> _exportPDF(ExpenseProvider provider) async {
     setState(() => _isExporting = true);
     try {
@@ -83,6 +85,7 @@ class _ExportScreenState extends State<ExportScreen> {
     }
   }
 
+  // Builds the export screen layout
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -90,7 +93,7 @@ class _ExportScreenState extends State<ExportScreen> {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          // PDF Export Section
+          // PDF export options
           _buildSectionTitle('Exporter en PDF'),
           const SizedBox(height: 12),
           Container(
@@ -102,7 +105,7 @@ class _ExportScreenState extends State<ExportScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Toggle all months
+                // Option to export the whole year
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -130,7 +133,7 @@ class _ExportScreenState extends State<ExportScreen> {
                 const Divider(color: AppTheme.divider, height: 24),
 
                 if (!_exportAllMonths) ...[
-                  // Month selector
+                  // Choose a specific month
                   const Text('Mois',
                       style: TextStyle(
                           color: AppTheme.textSecondary, fontSize: 12)),
@@ -176,7 +179,7 @@ class _ExportScreenState extends State<ExportScreen> {
                   const SizedBox(height: 16),
                 ],
 
-                // Year selector
+                // Choose the year to export
                 const Text('Année',
                     style: TextStyle(
                         color: AppTheme.textSecondary, fontSize: 12)),
@@ -216,7 +219,7 @@ class _ExportScreenState extends State<ExportScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // Export preview
+                // Small preview of the generated report
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
@@ -300,7 +303,7 @@ class _ExportScreenState extends State<ExportScreen> {
       ),
     );
   }
-
+  // Reusable section title widget
   Widget _buildSectionTitle(String title) {
     return Text(
       title,
@@ -312,6 +315,7 @@ class _ExportScreenState extends State<ExportScreen> {
     );
   }
 
+  // Displays a label-value information row
   Widget _buildInfoRow(IconData icon, String label, String value) {
     return Row(
       children: [

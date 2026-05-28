@@ -5,7 +5,9 @@ import 'package:printing/printing.dart';
 import 'package:intl/intl.dart';
 import '../models/expense.dart';
 
+// service for generating & exporting PDF reports 
 class PdfService {
+  // generates complete reports in pdf format
   static Future<void> generateExpenseReport({
     required List<Expense> expenses,
     required String period,
@@ -16,12 +18,13 @@ class PdfService {
     final formatter = NumberFormat('#,##0.00', 'fr_FR');
     final dateFormat = DateFormat('dd/MM/yyyy');
 
-    // Colors
+    // pdf report colors
     const primaryColor = PdfColor.fromInt(0xFF1A1A2E);
     const accentColor = PdfColor.fromInt(0xFF6C63FF);
     const lightGray = PdfColor.fromInt(0xFFF5F5F5);
     const textGray = PdfColor.fromInt(0xFF666666);
 
+    // adding pdf parts : header, summary, statistics, transactions list, footer
     pdf.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4,
@@ -66,7 +69,7 @@ class PdfService {
         build: (context) => [
           pw.SizedBox(height: 24),
 
-          // Summary Card
+          // Summary 
           pw.Container(
             padding: const pw.EdgeInsets.all(20),
             decoration: pw.BoxDecoration(
@@ -121,7 +124,7 @@ class PdfService {
 
           pw.SizedBox(height: 24),
 
-          // Category Breakdown
+          // Category Statistics
           pw.Text(
             'Répartition par catégorie',
             style: pw.TextStyle(
@@ -236,6 +239,7 @@ class PdfService {
     );
   }
 
+  // reusable table header
   static pw.Widget _tableHeader(String text) {
     return pw.Padding(
       padding: const pw.EdgeInsets.all(8),
@@ -250,6 +254,7 @@ class PdfService {
     );
   }
 
+  // reusable table cell
   static pw.Widget _tableCell(String text) {
     return pw.Padding(
       padding: const pw.EdgeInsets.all(8),

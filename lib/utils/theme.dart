@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+// Centralized theme definitions for the app, including colors, typography, and component styles
 class AppTheme {
   static const Color primary = Color(0xFF1A1A2E);
   static const Color secondary = Color(0xFF16213E);

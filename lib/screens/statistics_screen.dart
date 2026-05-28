@@ -16,12 +16,15 @@ class StatisticsScreen extends StatefulWidget {
 
 class _StatisticsScreenState extends State<StatisticsScreen>
     with SingleTickerProviderStateMixin {
+  // Tab controller used to switch between the different statistics views
   late TabController _tabController;
+  // Keeps track of the selected section in the pie chart for interaction effects
   int _touchedIndex = -1;
 
   @override
   void initState() {
     super.initState();
+    // Initializes the 3 tabs of the statistics page
     _tabController = TabController(length: 3, vsync: this);
   }
 
@@ -38,6 +41,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
         title: const Text('Statistiques'),
         actions: [
           Consumer<ExpenseProvider>(
+            // Month selector allowing statistics to be filtered by period. It updates the provider's selected month and year, which triggers a refresh of the displayed data.
             builder: (context, provider, _) => MonthSelector(
               year: provider.selectedYear,
               month: provider.selectedMonth,
@@ -70,7 +74,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
           if (provider.expenses.isEmpty) {
             return _buildEmptyState();
           }
-
+          // Navigation between the three statistics sections
           return TabBarView(
             controller: _tabController,
             children: [
@@ -84,6 +88,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     );
   }
 
+  // Friendly placeholder shown when there isn't enough data for charts   
   Widget _buildEmptyState() {
     return const Center(
       child: Column(
@@ -107,14 +112,15 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     );
   }
 
+  // Pie chart screen showing how expenses are distributed across categories
   Widget _buildPieChartTab(ExpenseProvider provider) {
+    // Retrieves category totals and monthly total for percentage calculations
     final totals = provider.categoryTotals;
     final total = provider.totalThisMonth;
 
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        // Pie Chart
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
@@ -134,9 +140,11 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               const SizedBox(height: 24),
               SizedBox(
                 height: 250,
+                // Interactive pie chart: tapping a section enlarges it and shows details
                 child: PieChart(
                   PieChartData(
                     pieTouchData: PieTouchData(
+                      // Updates the selected chart section when the user interacts with the pie chart
                       touchCallback: (event, response) {
                         setState(() {
                           if (!event.isInterestedForInteractions ||
@@ -182,7 +190,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
         ),
         const SizedBox(height: 16),
 
-        // Legend & breakdown
+        // Legend cards showing category amount and percentage contribution
         ...totals.entries.map((entry) {
           final pct = entry.value / total * 100;
           return Container(
@@ -257,13 +265,14 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     );
   }
 
+  // Line chart displaying the cumulative spending trend over the month
   Widget _buildLineChartTab(ExpenseProvider provider) {
     final daily = provider.dailyExpenses;
     final daysInMonth = DateTime(
             provider.selectedYear, provider.selectedMonth + 1, 0)
         .day;
 
-    // Build spots
+    // Builds cumulative spending points day by day for the graph
     final spots = <FlSpot>[];
     double cumulative = 0;
     for (int d = 1; d <= daysInMonth; d++) {
@@ -277,6 +286,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
       return _buildEmptyState();
     }
 
+    // Calculates the graph upper limit to keep chart spacing clean
     final maxY = spots.map((s) => s.y).reduce((a, b) => a > b ? a : b) * 1.2;
 
     return ListView(
@@ -310,6 +320,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
               const SizedBox(height: 24),
               SizedBox(
                 height: 220,
+                // Main line chart visualizing monthly spending evolution
                 child: LineChart(
                   LineChartData(
                     gridData: FlGridData(
@@ -369,6 +380,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
                         ),
                       ),
                     ],
+                    // Custom tooltip displayed when touching a point on the line chart
                     lineTouchData: LineTouchData(
                       touchTooltipData: LineTouchTooltipData(
                         getTooltipItems: (touchedSpots) {
@@ -394,6 +406,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     );
   }
 
+  // Bar chart showing total expenses for each of the last 7 days, with the current day highlighted
   Widget _buildWeeklyChart(ExpenseProvider provider) {
     final weekly = provider.weeklyTotals;
     final days = ['Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'];
@@ -486,6 +499,8 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     );
   }
 
+
+  // Bar chart showing total expenses for each category, with the highest one highlighted and additional stats cards below
   Widget _buildBarChartTab(ExpenseProvider provider) {
     final totals = provider.categoryTotals;
     if (totals.isEmpty) return _buildEmptyState();
@@ -621,6 +636,7 @@ class _StatisticsScreenState extends State<StatisticsScreen>
     );
   }
 
+  // Helper method to build a small card showing a specific statistic, used in the bar chart tab for additional insights
   Widget _buildStatCard(
       String label, String sub, String value, Color color, IconData icon) {
     return Expanded(

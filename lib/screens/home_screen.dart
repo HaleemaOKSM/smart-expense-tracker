@@ -9,6 +9,7 @@ import '../widgets/expense_card.dart';
 import '../widgets/month_selector.dart';
 import 'add_expense_screen.dart';
 
+// main dashboard screen showing expenses overview and recent transactions
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -17,6 +18,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  // Load expenses when the screen is first displayed
   @override
   void initState() {
     super.initState();
@@ -25,6 +27,7 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  // Build the main dashboard screen
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -60,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SliverToBoxAdapter(child: SizedBox(height: 80)),
         ],
       ),
+      // Floating action button to add a new expense
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.push(
           context,
@@ -72,6 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // top app bar with greeting and month selector
   Widget _buildAppBar() {
     return SliverAppBar(
       expandedHeight: 0,
@@ -81,7 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Bonjour 👋',
+            'Bonjour',
             style: TextStyle(
               color: AppTheme.textSecondary,
               fontSize: 14,
@@ -111,6 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // monthly and daily expense summary card 
   Widget _buildSummaryCard() {
     return Consumer<ExpenseProvider>(
       builder: (context, provider, _) {
@@ -177,6 +183,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // top spending categories for the selected month 
   Widget _buildQuickStats() {
     return Consumer<ExpenseProvider>(
       builder: (context, provider, _) {
@@ -242,6 +249,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  // list of recent expenses with loading and empty states
   Widget _buildExpensesList() {
     return Consumer<ExpenseProvider>(
       builder: (context, provider, _) {
