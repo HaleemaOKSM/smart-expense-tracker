@@ -29,7 +29,7 @@ class ExpenseCard extends StatelessWidget {
             SlidableAction(
               onPressed: (_) => onDelete(),
               backgroundColor: AppTheme.error,
-              foregroundColor: Colors.white,
+              foregroundColor: AppTheme.accent,
               icon: Icons.delete_rounded,
               borderRadius: BorderRadius.circular(14),
             ),
@@ -73,7 +73,7 @@ class ExpenseCard extends StatelessWidget {
                       Text(
                         expense.title,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: AppTheme.accent,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),

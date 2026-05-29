@@ -2,17 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:smart_expense_tracker/screens/login_screen.dart';
 import 'providers/expense_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/statistics_screen.dart';
 import 'screens/budget_screen.dart';
 import 'screens/export_screen.dart';
 import 'utils/theme.dart';
+import 'firebase_options.dart'; 
+
+import 'package:firebase_core/firebase_core.dart';
+
 
 void main() async {
 
   //app init & conf
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+     options: DefaultFirebaseOptions.currentPlatform, 
+  );
   await initializeDateFormatting('fr_FR', null);
 
   SystemChrome.setSystemUIOverlayStyle(
@@ -46,9 +54,9 @@ class SmartExpenseApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Smart Expense Tracker',
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.lightTheme,
       debugShowCheckedModeBanner: false,
-      home: const MainNavigationShell(),
+      home: const LoginScreen(),
     );
   }
 }

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "886238591238",
+    "project_id": "project-mobile-f90ee",
+    "storage_bucket": "project-mobile-f90ee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:886238591238:android:e0fdeb29a2cf39b546c687",
+        "android_client_info": {
+          "package_name": "com.example.smart_expense_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0gGM_nwR8K7D8GU_SBr0pWhha9fUaW0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:886238591238:android:a0e1b4fd206dc84c46c687",
+        "android_client_info": {
+          "package_name": "com.halima.quizapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0gGM_nwR8K7D8GU_SBr0pWhha9fUaW0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

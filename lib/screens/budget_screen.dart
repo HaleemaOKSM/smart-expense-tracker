@@ -32,7 +32,7 @@ class BudgetScreen extends StatelessWidget {
                 const Text(
                   'Budgets configurés',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.accent,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
@@ -47,7 +47,7 @@ class BudgetScreen extends StatelessWidget {
                 const Text(
                   'Ajouter un budget',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.accent,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
@@ -103,10 +103,10 @@ class BudgetScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text('Budget total',
-                      style: TextStyle(color: Colors.white70, fontSize: 12)),
+                      style: TextStyle(color: AppTheme.accent, fontSize: 12)),
                   Text(Formatters.currency(totalBudget),
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: AppTheme.accent,
                           fontSize: 22,
                           fontWeight: FontWeight.bold)),
                 ],
@@ -115,10 +115,10 @@ class BudgetScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   const Text('Dépensé',
-                      style: TextStyle(color: Colors.white70, fontSize: 12)),
+                      style: TextStyle(color: Color.fromARGB(255, 0, 0, 0), fontSize: 12)),
                   Text(Formatters.currency(totalSpent),
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: AppTheme.accent,
                           fontSize: 22,
                           fontWeight: FontWeight.bold)),
                 ],
@@ -132,7 +132,7 @@ class BudgetScreen extends StatelessWidget {
               value: totalBudget > 0
                   ? (totalSpent / totalBudget).clamp(0, 1)
                   : 0,
-              backgroundColor: Colors.white.withOpacity(0.2),
+              backgroundColor: const Color.fromARGB(255, 211, 212, 214),
               color: overCount > 0
                   ? AppTheme.error
                   : totalSpent / totalBudget > 0.8
@@ -207,7 +207,7 @@ class BudgetScreen extends StatelessWidget {
                     Text(
                       budget.category.label,
                       style: const TextStyle(
-                          color: Colors.white,
+                          color: AppTheme.accent,
                           fontSize: 15,
                           fontWeight: FontWeight.w600),
                     ),
@@ -236,7 +236,7 @@ class BudgetScreen extends StatelessWidget {
               Text(
                 Formatters.currency(budget.spent),
                 style: const TextStyle(
-                    color: Colors.white,
+                    color: AppTheme.accent,
                     fontSize: 16,
                     fontWeight: FontWeight.bold),
               ),
@@ -295,7 +295,7 @@ class BudgetScreen extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Text(cat.label,
-                style: const TextStyle(color: Colors.white, fontSize: 14)),
+                style: const TextStyle(color: AppTheme.accent, fontSize: 14)),
             const Spacer(),
             const Icon(Icons.add_circle_outline_rounded,
                 color: AppTheme.accent, size: 22),
@@ -322,7 +322,7 @@ class BudgetScreen extends StatelessWidget {
             Icon(category.icon, color: category.color),
             const SizedBox(width: 10),
             Text(category.label,
-                style: const TextStyle(color: Colors.white)),
+                style: const TextStyle(color: AppTheme.accent)),
           ],
         ),
         content: Column(
@@ -335,7 +335,7 @@ class BudgetScreen extends StatelessWidget {
             const SizedBox(height: 16),
             TextField(
               controller: controller,
-              style: const TextStyle(color: Colors.white, fontSize: 24),
+              style: const TextStyle(color: AppTheme.accent, fontSize: 24),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[\d.]')),

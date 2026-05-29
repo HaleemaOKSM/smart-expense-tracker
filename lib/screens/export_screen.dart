@@ -114,7 +114,7 @@ class _ExportScreenState extends State<ExportScreen> {
                       children: [
                         Text('Toute l\'année',
                             style: TextStyle(
-                                color: Colors.white,
+                                color: AppTheme.accent,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600)),
                         Text('Exporter toutes les dépenses',
@@ -163,7 +163,7 @@ class _ExportScreenState extends State<ExportScreen> {
                               _months[i].substring(0, 3),
                               style: TextStyle(
                                 color: isSelected
-                                    ? Colors.white
+                                    ? const Color.fromARGB(255, 255, 255, 255)
                                     : AppTheme.textSecondary,
                                 fontSize: 13,
                                 fontWeight: isSelected
@@ -208,7 +208,7 @@ class _ExportScreenState extends State<ExportScreen> {
                             year.toString(),
                             style: TextStyle(
                               color: _selectedYear == year
-                                  ? Colors.white
+                                  ? const Color.fromARGB(255, 255, 255, 255)
                                   : AppTheme.textSecondary,
                               fontWeight: FontWeight.w600,
                             ),
@@ -236,7 +236,7 @@ class _ExportScreenState extends State<ExportScreen> {
                         children: [
                           const Text('Rapport PDF',
                               style: TextStyle(
-                                  color: Colors.white,
+                                  color: AppTheme.accent,
                                   fontWeight: FontWeight.w600)),
                           Text(
                             _exportAllMonths
@@ -266,7 +266,7 @@ class _ExportScreenState extends State<ExportScreen> {
                               width: 18,
                               height: 18,
                               child: CircularProgressIndicator(
-                                  color: Colors.white, strokeWidth: 2),
+                                  color: AppTheme.accent, strokeWidth: 2),
                             )
                           : const Icon(Icons.download_rounded),
                       label: Text(_isExporting
@@ -275,27 +275,6 @@ class _ExportScreenState extends State<ExportScreen> {
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: 24),
-          _buildSectionTitle('À propos'),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: AppTheme.cardBg,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Column(
-              children: [
-                _buildInfoRow(Icons.info_outline_rounded, 'Version', '1.0.0'),
-                const Divider(color: AppTheme.divider, height: 20),
-                _buildInfoRow(Icons.code_rounded, 'Développé avec', 'Flutter'),
-                const Divider(color: AppTheme.divider, height: 20),
-                _buildInfoRow(
-                    Icons.storage_rounded, 'Stockage', 'Local (SQLite)'),
               ],
             ),
           ),
@@ -308,26 +287,10 @@ class _ExportScreenState extends State<ExportScreen> {
     return Text(
       title,
       style: const TextStyle(
-        color: Colors.white,
+        color: AppTheme.accent,
         fontSize: 18,
         fontWeight: FontWeight.w700,
       ),
-    );
-  }
-
-  // Displays a label-value information row
-  Widget _buildInfoRow(IconData icon, String label, String value) {
-    return Row(
-      children: [
-        Icon(icon, color: AppTheme.accent, size: 20),
-        const SizedBox(width: 12),
-        Text(label,
-            style: const TextStyle(color: AppTheme.textSecondary)),
-        const Spacer(),
-        Text(value,
-            style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.w600)),
-      ],
     );
   }
 }

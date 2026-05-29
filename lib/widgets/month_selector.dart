@@ -49,7 +49,7 @@ class MonthSelector extends StatelessWidget {
         children: [
           IconButton(
             icon: const Icon(Icons.chevron_left_rounded,
-                color: Colors.white, size: 20),
+                color: AppTheme.accent, size: 20),
             onPressed: _previous,
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
@@ -57,7 +57,7 @@ class MonthSelector extends StatelessWidget {
           Text(
             '${Formatters.monthName(month).substring(0, 3)} $year',
             style: const TextStyle(
-              color: Colors.white,
+              color: AppTheme.accent,
               fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
@@ -67,7 +67,7 @@ class MonthSelector extends StatelessWidget {
               Icons.chevron_right_rounded,
               color: isCurrentMonth
                   ? AppTheme.divider
-                  : Colors.white,
+                  : AppTheme.accent,
               size: 20,
             ),
             onPressed: isCurrentMonth ? null : _next,

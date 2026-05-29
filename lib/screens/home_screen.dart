@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const Text(
                     'Transactions récentes',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Colors.black,
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
                     ),
@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const Text(
             'Smart Expense',
             style: TextStyle(
-              color: Colors.white,
+              color: Color(0xFF6C63FF),
               fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
@@ -143,40 +143,19 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text(
                 'Dépenses ${Formatters.monthName(provider.selectedMonth)} ${provider.selectedYear}',
-                style: const TextStyle(color: Colors.white70, fontSize: 13),
+                style: const TextStyle(color: Color.fromARGB(255, 255, 255, 255), fontSize: 13),
               ),
               const SizedBox(height: 8),
               Text(
                 Formatters.currency(provider.totalThisMonth),
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: Color.fromARGB(255, 255, 255, 255),
                   fontSize: 34,
                   fontWeight: FontWeight.bold,
                   letterSpacing: -0.5,
                 ),
               ),
-              const SizedBox(height: 16),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.today_rounded,
-                        color: Colors.white70, size: 16),
-                    const SizedBox(width: 6),
-                    Text(
-                      "Aujourd'hui: ${Formatters.currency(provider.totalToday)}",
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+              ],
           ),
         );
       },

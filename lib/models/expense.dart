@@ -66,21 +66,21 @@ extension ExpenseCategoryExtension on ExpenseCategory {
       case ExpenseCategory.food:
         return const Color(0xFFFF6B6B);
       case ExpenseCategory.transport:
-        return const Color(0xFF4ECDC4);
+        return const Color.fromARGB(255, 23, 195, 183);
       case ExpenseCategory.shopping:
         return const Color(0xFFFFE66D);
       case ExpenseCategory.health:
-        return const Color(0xFFFF8B94);
+        return const Color.fromARGB(255, 238, 101, 113);
       case ExpenseCategory.entertainment:
-        return const Color(0xFFA8E6CF);
+        return const Color.fromARGB(255, 2, 220, 140);
       case ExpenseCategory.housing:
         return const Color(0xFF6C63FF);
       case ExpenseCategory.education:
         return const Color(0xFFFFB347);
       case ExpenseCategory.travel:
-        return const Color(0xFF87CEEB);
+        return const Color.fromARGB(255, 38, 77, 93);
       case ExpenseCategory.other:
-        return const Color(0xFFB0BEC5);
+        return const Color.fromARGB(255, 61, 177, 236);
     }
   }
 

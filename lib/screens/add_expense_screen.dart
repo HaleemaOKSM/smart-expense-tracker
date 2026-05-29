@@ -126,7 +126,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   context: context,
                   builder: (ctx) => AlertDialog(
                     backgroundColor: AppTheme.cardBg,
-                    title: const Text('Supprimer', style: TextStyle(color: Colors.white)),
+                    title: const Text('Supprimer', style: TextStyle(color: AppTheme.accent)),
                     content: const Text(
                       'Confirmer la suppression de cette dépense ?',
                       style: TextStyle(color: AppTheme.textSecondary),
@@ -166,7 +166,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
             // Title field
             TextFormField(
               controller: _titleController,
-              style: const TextStyle(color: Colors.white),
+              style: const TextStyle(color: AppTheme.accent),
               decoration: const InputDecoration(
                 labelText: 'Titre',
                 prefixIcon: Icon(Icons.edit_rounded, color: AppTheme.textSecondary),
@@ -180,62 +180,6 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
             // Category selector
             _buildCategorySelector(),
             const SizedBox(height: 16),
-
-            // Date picker
-            InkWell(
-              onTap: _pickDate,
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                decoration: BoxDecoration(
-                  color: AppTheme.cardBg,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppTheme.divider),
-                ),
-                child: Row(
-                  children: [
-                    const Icon(Icons.calendar_today_rounded,
-                        color: AppTheme.textSecondary, size: 20),
-                    const SizedBox(width: 12),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text('Date',
-                            style: TextStyle(
-                                color: AppTheme.textSecondary, fontSize: 12)),
-                        Text(
-                          Formatters.date(_selectedDate),
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 15),
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    const Icon(Icons.arrow_forward_ios_rounded,
-                        color: AppTheme.textSecondary, size: 14),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // Note field
-            TextFormField(
-              controller: _noteController,
-              style: const TextStyle(color: Colors.white),
-              maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'Note (optionnel)',
-                alignLabelWithHint: true,
-                prefixIcon: Padding(
-                  padding: EdgeInsets.only(bottom: 40),
-                  child: Icon(Icons.note_outlined, color: AppTheme.textSecondary),
-                ),
-              ),
-              textCapitalization: TextCapitalization.sentences,
-            ),
-            const SizedBox(height: 32),
-
             // Submit button
             SizedBox(
               height: 54,
@@ -246,7 +190,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                         width: 20,
                         height: 20,
                         child: CircularProgressIndicator(
-                            color: Colors.white, strokeWidth: 2),
+                            color: Color.fromARGB(255, 255, 255, 255), strokeWidth: 2),
                       )
                     : Text(_isEditing ? 'Mettre à jour' : 'Ajouter la dépense'),
               ),
@@ -274,7 +218,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         children: [
           const Text(
             'Montant',
-            style: TextStyle(color: Colors.white70, fontSize: 14),
+            style: TextStyle(color: Color.fromARGB(255, 255, 255, 255), fontSize: 14),
           ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -283,7 +227,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 child: TextFormField(
                   controller: _amountController,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: Color.fromARGB(255, 255, 255, 255),
                     fontSize: 36,
                     fontWeight: FontWeight.bold,
                   ),
@@ -294,7 +238,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     fillColor: Colors.transparent,
                     filled: false,
                     hintText: '0.00',
-                    hintStyle: TextStyle(color: Colors.white54, fontSize: 36),
+                    hintStyle: TextStyle(color: Color.fromARGB(255, 255, 255, 255), fontSize: 36),
                   ),
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [
@@ -312,7 +256,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 padding: EdgeInsets.only(bottom: 8),
                 child: Text('MAD',
                     style: TextStyle(
-                        color: Colors.white70,
+                        color: Color.fromARGB(255, 255, 255, 255),
                         fontSize: 18,
                         fontWeight: FontWeight.w500)),
               ),
